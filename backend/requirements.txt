@@ -1,0 +1,22 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+sqlalchemy==2.0.30
+aiosqlite==0.20.0
+pydantic==2.7.1
+dowhy==0.11.1
+pgmpy==0.1.25
+# causalml 0.15.x requires scikit-learn>=1.5; let it resolve sklearn.
+scikit-learn>=1.9.0
+xgboost==2.0.3
+pandas==2.2.2
+numpy>=1.26.4
+networkx==3.3
+scipy==1.13.0
+statsmodels==0.14.2
+joblib==1.4.2
+causalml==0.15.5
+
+# Dev / test
+pytest==8.2.0
+httpx==0.27.0
