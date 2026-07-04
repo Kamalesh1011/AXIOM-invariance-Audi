@@ -1,7 +1,11 @@
 import axios from 'axios'
 
+// In production (Vercel), the backend runs on Render.
+// In development, the Vite proxy forwards /api to localhost:8000.
+const baseURL = import.meta.env.VITE_API_BASE_URL || '/api'
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL,
   timeout: 120000,
 })
 
@@ -31,7 +35,7 @@ export const getDag = (sessionId) => api.get(`/dag/${sessionId}`)
 // ---- Audit ----
 export const runAudit = (payload) => api.post('/audit/run', payload)
 export const getAudit = (auditId) => api.get(`/audit/${auditId}`)
-export const exportAuditUrl = (auditId) => `/api/audit/${auditId}/export`
+export const exportAuditUrl = (auditId) => `${baseURL}/audit/${auditId}/export`
 
 // ---- Simulate ----
 export const runShift = (payload) => api.post('/simulate/run', payload)

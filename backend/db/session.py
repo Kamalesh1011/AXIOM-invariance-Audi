@@ -2,19 +2,30 @@
 
 Stores: uploaded model/dataset paths, saved DAGs, and full audit results.
 SQLite is used for zero-config local persistence.
+
+On Vercel (serverless), the DB and uploads are stored in /tmp which is
+writable within a single invocation and may persist across warm starts.
 """
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 
 from sqlalchemy import Column, DateTime, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-# Persist the SQLite DB next to the backend package so it survives reloads.
-DB_PATH = Path(__file__).resolve().parent.parent / "axiom.db"
-UPLOADS_ROOT = Path(__file__).resolve().parent.parent / "uploads"
+# On Vercel, use /tmp for ephemeral storage (the only writable directory).
+_IS_VERCEL = os.environ.get("VERCEL") == "1"
+if _IS_VERCEL:
+    _ROOT = Path("/tmp/axiom")
+    _ROOT.mkdir(parents=True, exist_ok=True)
+    DB_PATH = _ROOT / "axiom.db"
+    UPLOADS_ROOT = _ROOT / "uploads"
+else:
+    DB_PATH = Path(__file__).resolve().parent.parent / "axiom.db"
+    UPLOADS_ROOT = Path(__file__).resolve().parent.parent / "uploads"
 
 DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
 
